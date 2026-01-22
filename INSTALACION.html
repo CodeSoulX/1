@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalación - Sistema de Inventarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+        .contenedor {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .paso {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .paso-numero {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        .paso h3 {
+            margin: 10px 0;
+            color: #333;
+        }
+        .codigo {
+            background: #f4f4f4;
+            padding: 10px;
+            border-radius: 3px;
+            border-left: 3px solid #667eea;
+            margin: 10px 0;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        .lista-archivos {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .archivo {
+            padding: 8px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .archivo.principal {
+            background: #e7f3ff;
+            border-left: 3px solid #2196F3;
+        }
+        .archivo.importante {
+            background: #fff3cd;
+            border-left: 3px solid #ffc107;
+        }
+        .exito {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .advertencia {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .botones {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .botones a {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 0 10px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .botones a:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <!-- Header -->
+        <div class="header">
+            <h1>📦 Sistema de Inventarios MVC</h1>
+            <p class="mb-0">Guía de Instalación y Configuración</p>
+        </div>
+
+        <!-- Advertencia Importante -->
+        <div class="advertencia">
+            <strong>⚠️ IMPORTANTE:</strong> Antes de comenzar, asegúrate de que:
+            <ul style="margin: 10px 0 0 0;">
+                <li>XAMPP está instalado en tu computadora</li>
+                <li>Apache está activo (panel verde en XAMPP)</li>
+                <li>MySQL está activo (panel verde en XAMPP)</li>
+            </ul>
+        </div>
+
+        <!-- Paso 1 -->
+        <div class="paso">
+            <h3>
+                <span class="paso-numero">1</span>
+                Verificar XAMPP
+            </h3>
+            <p>Abre XAMPP Control Panel y asegúrate que <strong>Apache</strong> y <strong>MySQL</strong> estén en verde (running).</p>
+            <div style="text-align: center; margin: 15px 0;">
+                <img src="https://via.placeholder.com/300x150/667eea/ffffff?text=Apache+y+MySQL+activos" style="border-radius: 5px; max-width: 100%;">
+            </div>
+            <div class="exito">
+                ✓ Si ambos están en verde, procede al siguiente paso
+            </div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="paso">
+            <h3>
+                <span class="paso-numero">2</span>
+                Descargar/Copiar Archivos
+            </h3>
+            <p>Los archivos ya están en:</p>
+            <div class="codigo">
+                c:\xampp\htdocs\Proyectos\1\
+            </div>
+            <p>Asegúrate que la carpeta contenga estos archivos principales:</p>
+            <div class="lista-archivos">
+                <div class="archivo principal">📄 index.php</div>
+                <div class="archivo importante">⚙️ setup.php (EJECUTAR PRIMERO)</div>
+                <div class="archivo">📊 inventarios.sql</div>
+                <div class="archivo">📋 README.md</div>
+                <div class="archivo">📂 Config/Database.php</div>
+                <div class="archivo">📂 Controllers/ProductoController.php</div>
+                <div class="archivo">📂 Models/Producto.php</div>
+                <div class="archivo">📂 Views/layout.php y más</div>
+            </div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="paso">
+            <h3>
+                <span class="paso-numero">3</span>
+                Crear Base de Datos
+            </h3>
+            <p>Ejecuta <strong>setup.php</strong> en tu navegador:</p>
+            <div class="codigo">
+                http://localhost/Proyectos/1/setup.php
+            </div>
+            <p style="margin-top: 10px; color: #666;">
+                <strong>O alternativamente:</strong>
+            </p>
+            <ol style="margin-top: 10px;">
+                <li>Abre phpMyAdmin: <code>http://localhost/phpmyadmin</code></li>
+                <li>Crea una BD nueva: <code>inventarios</code></li>
+                <li>Copia el contenido de <code>inventarios.sql</code></li>
+                <li>Pégalo en la pestaña "SQL" y ejecuta</li>
+            </ol>
+            <div class="exito" style="margin-top: 15px;">
+                ✓ Cuando veas "Base de datos configurada exitosamente", continúa
+            </div>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="paso">
+            <h3>
+                <span class="paso-numero">4</span>
+                Configurar Conexión (Opcional)
+            </h3>
+            <p>Si tu MySQL tiene contraseña, edita el archivo:</p>
+            <div class="codigo">
+                Config/Database.php
+            </div>
+            <p>Busca estas líneas y modifica si es necesario:</p>
+            <div class="codigo">
+private $host = 'localhost';<br>
+private $db = 'inventarios';<br>
+private $user = 'root';<br>
+private $password = '';
+            </div>
+            <p style="margin-top: 10px; color: #666;">
+                <strong>Nota:</strong> En XAMPP por defecto no hay contraseña. Si la tienes, reemplaza '' con tu contraseña.
+            </p>
+        </div>
+
+        <!-- Paso 5 -->
+        <div class="paso">
+            <h3>
+                <span class="paso-numero">5</span>
+                Acceder a la Aplicación
+            </h3>
+            <p>Abre tu navegador web (Chrome, Firefox, Edge, etc.) y ve a:</p>
+            <div class="codigo">
+                http://localhost/Proyectos/1/
+            </div>
+            <p style="margin-top: 10px;">
+                <strong>¡Listo! Ya puedes comenzar a usar el sistema de inventarios.</strong>
+            </p>
+            <div class="exito">
+                ✓ Deberías ver la interfaz del sistema con Bootstrap
+            </div>
+        </div>
+
+        <!-- Paso 6 -->
+        <div class="paso">
+            <h3>
+                <span class="paso-numero">6</span>
+                Prueba las Funcionalidades
+            </h3>
+            <ol>
+                <li>Haz clic en <strong>"Nuevo Producto"</strong></li>
+                <li>Completa el formulario con datos de ejemplo</li>
+                <li>Haz clic en <strong>"Guardar Producto"</strong></li>
+                <li>Prueba <strong>Editar</strong> y <strong>Eliminar</strong></li>
+                <li>Usa el <strong>Buscador</strong> para encontrar productos</li>
+            </ol>
+            <div class="exito" style="margin-top: 15px;">
+                ✓ Si todo funciona, ¡la instalación fue exitosa!
+            </div>
+        </div>
+
+        <!-- Archivos Importantes -->
+        <div class="paso">
+            <h3>📚 Documentación Importante</h3>
+            <p>El proyecto incluye documentación completa:</p>
+            <ul>
+                <li><strong>README.md</strong> - Guía general del proyecto</li>
+                <li><strong>GUIA_RAPIDA.md</strong> - Consejos y trucos rápidos</li>
+                <li><strong>DOCUMENTACION_TECNICA.md</strong> - Detalles técnicos avanzados</li>
+            </ul>
+        </div>
+
+        <!-- Solución de Problemas -->
+        <div class="paso">
+            <h3>🐛 Solución de Problemas</h3>
+            
+            <h5 style="margin-top: 15px; color: #667eea;">❌ "Error de conexión a la base de datos"</h5>
+            <ul style="margin-left: 20px;">
+                <li>Verifica que MySQL está activo en XAMPP</li>
+                <li>Comprueba el usuario y contraseña en Database.php</li>
+                <li>Asegúrate que la BD "inventarios" existe</li>
+            </ul>
+
+            <h5 style="margin-top: 15px; color: #667eea;">❌ "Tabla no existe"</h5>
+            <ul style="margin-left: 20px;">
+                <li>Ejecuta setup.php en el navegador</li>
+                <li>O importa manualmente inventarios.sql en phpMyAdmin</li>
+            </ul>
+
+            <h5 style="margin-top: 15px; color: #667eea;">❌ "Página en blanco"</h5>
+            <ul style="margin-left: 20px;">
+                <li>Abre la consola del navegador (F12)</li>
+                <li>Busca mensajes de error en rojo</li>
+                <li>Verifica que todos los archivos estén en su lugar</li>
+            </ul>
+
+            <h5 style="margin-top: 15px; color: #667eea;">❌ "Caracteres especiales rotos"</h5>
+            <ul style="margin-left: 20px;">
+                <li>Esto está resuelto en el script SQL original</li>
+                <li>Si persiste, ejecuta: <code>ALTER DATABASE inventarios CHARACTER SET utf8;</code></li>
+            </ul>
+        </div>
+
+        <!-- Botones de Acción -->
+        <div class="botones">
+            <a href="setup.php" target="_blank">⚙️ Ejecutar Setup</a>
+            <a href="index.php">🚀 Abrir Aplicación</a>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 20px; color: #999;">
+            <p>Sistema de Inventarios v1.0 | Desarrollado con PHP, MySQL y Bootstrap</p>
+            <p>Para soporte, consulta los archivos de documentación incluidos</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

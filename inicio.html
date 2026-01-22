@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sistema de Inventarios</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .contenedor {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 600px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .titulo {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .pasos {
+            list-style: none;
+            padding: 0;
+        }
+        .pasos li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            border-radius: 3px;
+        }
+        .pasos li strong {
+            color: #667eea;
+        }
+        .botones {
+            margin-top: 30px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .botones a {
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-setup {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-setup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        .btn-docs {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-docs:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+        .alerta {
+            background-color: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1 class="titulo">
+            <i class="fas fa-box-open"></i> Sistema de Inventarios
+        </h1>
+
+        <div class="alerta">
+            <strong>⚠️ Antes de continuar:</strong><br>
+            Asegúrate de que XAMPP está ejecutándose y MySQL está activo.
+        </div>
+
+        <h3 style="color: #333; margin-top: 30px; margin-bottom: 15px;">📋 Pasos para Iniciar:</h3>
+
+        <ul class="pasos">
+            <li>
+                <strong>Paso 1:</strong> Crea la base de datos MySQL
+                <p style="margin: 10px 0 0 0; font-size: 0.9rem;">
+                    Haz clic en el botón "Configurar Base de Datos" para crear automáticamente la base de datos y la tabla de productos.
+                </p>
+            </li>
+            <li>
+                <strong>Paso 2:</strong> (Alternativa) Importa SQL manualmente
+                <p style="margin: 10px 0 0 0; font-size: 0.9rem;">
+                    Si prefieres, copia el contenido de <code>inventarios.sql</code> en phpMyAdmin.
+                </p>
+            </li>
+            <li>
+                <strong>Paso 3:</strong> Accede a la aplicación
+                <p style="margin: 10px 0 0 0; font-size: 0.9rem;">
+                    Una vez configurada, haz clic en "Abrir Aplicación" para comenzar a usar el sistema.
+                </p>
+            </li>
+        </ul>
+
+        <div class="botones">
+            <a href="setup.php" class="botones a btn-setup" target="_blank">
+                ⚙️ Configurar Base de Datos
+            </a>
+            <a href="index.php" class="botones a btn-setup">
+                🚀 Abrir Aplicación
+            </a>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <h5 style="color: #333;">📚 Recursos Útiles:</h5>
+        <ul style="color: #666; padding-left: 20px;">
+            <li>
+                <a href="README.md" target="_blank">Leer Documentación Completa</a>
+            </li>
+            <li>
+                <a href="http://localhost/phpmyadmin" target="_blank">Acceder a phpMyAdmin</a>
+            </li>
+            <li>
+                Ver archivo <code>inventarios.sql</code> para estructura de la BD
+            </li>
+        </ul>
+
+        <hr style="margin: 30px 0;">
+
+        <p style="text-align: center; color: #999; font-size: 0.9rem;">
+            Sistema de Inventarios v1.0 | Desarrollado con PHP, MySQL y Bootstrap
+        </p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

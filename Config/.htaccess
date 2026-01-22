@@ -1,0 +1,9 @@
+# Proteger acceso directo a archivos de configuración
+
+<FilesMatch "\.php$">
+Deny from all
+</FilesMatch>
+
+# Permitir acceso solo a través de require/include
+
+Allow from env=REDIRECT_STATUS

@@ -1,0 +1,46 @@
+# Configuración de Apache para Sistema de Inventarios
+
+# Activar reescritura de URLs
+RewriteEngine On
+RewriteBase /Proyectos/1/
+
+# Prevenir acceso directo a directorios
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Redirigir todo a index.php
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+
+# Prevenir acceso a archivos sensibles
+<FilesMatch "\.env$|\.sql$">
+    Deny from all
+</FilesMatch>
+
+# Permitir acceso a archivos estáticos
+<FilesMatch "\.css$|\.js$|\.png$|\.jpg$|\.gif$|\.ico$">
+    Allow from all
+</FilesMatch>
+
+# Comprimir contenido (opcional)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript
+</IfModule>
+
+# Headers de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Cache del navegador
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 week"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
