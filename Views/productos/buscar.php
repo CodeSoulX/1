@@ -16,6 +16,7 @@ ob_start();
 
     <!-- Buscador -->
     <form method="GET" action="index.php" class="buscador">
+        <input type="hidden" name="accion" value="buscar">
         <input type="text" name="busqueda" class="form-control" placeholder="Buscar productos..." value="<?php echo htmlspecialchars($termino); ?>">
         <button type="submit" class="btn btn-primary">
             <i class="bi bi-search"></i> Buscar

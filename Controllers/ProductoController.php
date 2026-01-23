@@ -15,6 +15,12 @@ class ProductoController {
     // Mostrar lista de productos
     public function index() {
         try {
+            // Verificar si hay búsqueda
+            if (isset($_GET['busqueda']) && !empty($_GET['busqueda'])) {
+                $this->buscar();
+                return;
+            }
+            
             $productos = $this->modelo->obtenerTodos();
             require_once __DIR__ . '/../Views/productos/index.php';
         } catch (Exception $e) {
